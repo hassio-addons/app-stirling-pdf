@@ -18,9 +18,9 @@ export STIRLING_BASE_PATH="/data/stirling-pdf/"
 export STIRLING_TEMPFILES_DIRECTORY="/tmp/stirling-pdf"
 export TMPDIR="/tmp/stirling-pdf"
 
-# LibreOffice is driven through unoserver rather than by hand, and Stirling PDF
-# starts and pools those processes itself. These are the paths it looks for the
-# helpers on; the ones that are absent are the tools it will refuse.
+# LibreOffice is driven through unoserver rather than by hand, which runs as a
+# service of its own. These are the paths Stirling PDF looks for the helpers
+# on; the ones that are absent are the tools it will refuse.
 export SYSTEM_CUSTOMPATHS_OPERATIONS_UNOCONVERT="/opt/venv/bin/unoconvert"
 export SYSTEM_CUSTOMPATHS_OPERATIONS_WEASYPRINT="/opt/venv/bin/weasyprint"
 export SYSTEM_CUSTOMPATHS_OPERATIONS_OCRMYPDF="/usr/bin/ocrmypdf"
