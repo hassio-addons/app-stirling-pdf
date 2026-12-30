@@ -43,19 +43,10 @@
       "customType": "regex",
       "managerFilePatterns": ["//Dockerfile$/"],
       "matchStrings": [
-        "ARG UNOSERVER_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
+        "ARG PDF2IMAGE_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
       ],
       "datasourceTemplate": "pypi",
-      "depNameTemplate": "unoserver"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["//Dockerfile$/"],
-      "matchStrings": [
-        "ARG WEASYPRINT_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
-      ],
-      "datasourceTemplate": "pypi",
-      "depNameTemplate": "weasyprint"
+      "depNameTemplate": "pdf2image"
     }
   ],
   "packageRules": [
@@ -79,17 +70,12 @@
       "automerge": true
     },
     {
-      "description": "The LibreOffice packages and the UNO bridge are one unit and have to move together",
-      "groupName": "LibreOffice",
-      "matchDepNames": ["/^libreoffice-/", "python3-uno"]
-    },
-    {
       "matchDepNames": ["Stirling-Tools/Stirling-PDF"],
       "matchUpdateTypes": ["patch"],
       "automerge": true
     },
     {
-      "matchDepNames": ["unoserver", "weasyprint"],
+      "matchDepNames": ["pdf2image"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },

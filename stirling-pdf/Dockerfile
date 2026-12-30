@@ -15,22 +15,21 @@ ENV \
 # in the interface when one of them is absent. Which package answers for which
 # tool group:
 #
-#   libreoffice-*-nogui + python3-uno  office documents, through unoserver
-#   ghostscript, qpdf, poppler-utils   the PDF operations proper
+#   ghostscript, qpdf                  the PDF operations proper
 #   tesseract-ocr, ocrmypdf, unpaper   OCR, and the page cleanup it does first
-#   imagemagick                        the image path through Compress PDF
-#   fontforge-nox                      Type 3 font conversion, CFF to TrueType
-#   fonts-*                            what LibreOffice draws a document with
+#   pdf2image, poppler-utils           PDF to WebP
+#   fonts-*                            what an office document is drawn with
 #
-# Two are deliberately absent. Calibre answers for one endpoint, PDF to EPUB,
-# and costs 833MB installed because it brings Qt6 WebEngine and PyQt6 with it.
-# rar answers for PDF to CBR and is non-free, so it cannot ship in an image
-# that gets redistributed. Stirling PDF probes for both at startup and greys
-# out what it cannot find, so their absence is reported rather than hit later.
+# Office documents are not in there, as Stirling PDF converts those itself.
 #
-# The Debian packages are Debian's own; only unoserver has no package, and it
-# has to see the "uno" module that python3-uno installs system-wide, which is
-# what --system-site-packages is for.
+# One is deliberately absent. rar answers for PDF to CBR and is non-free, so it
+# cannot ship in an image that gets redistributed. Stirling PDF probes for it
+# at startup and greys out what it cannot find, so its absence is reported
+# rather than hit later.
+#
+# The Debian packages are Debian's own; only pdf2image has no package, and it
+# uses the Pillow that ocrmypdf installs system-wide, which is what
+# --system-site-packages is for.
 #
 # Two of the pins end in "*" rather than a rebuild number. Debian rebuilds a
 # package per architecture without touching its source, and the counter it
@@ -43,10 +42,9 @@ ENV \
 #
 # NGINX faces Ingress and the network; Stirling PDF itself only listens on
 # loopback.
+ARG PDF2IMAGE_VERSION="1.17.1"
 ARG STIRLING_PDF_VERSION="3.6.3"
-ARG UNOSERVER_VERSION="3.7"
-ARG WEASYPRINT_VERSION="70.0"
-# hadolint ignore=DL3008,DL3013
+# hadolint ignore=DL3008
 RUN \
     apt-get update \
     \
@@ -56,20 +54,13 @@ RUN \
         fonts-dejavu=2.37-8 \
         fonts-liberation2=1:2.1.5-3 \
         fonts-noto-core=20201225-2 \
-        fontforge-nox=1:20230101~dfsg-4+b1 \
+        fonts-opensymbol=4:102.12+LibO26.8.3.1-0+deb13u1 \
         ghostscript=10.05.1~dfsg-1+deb13u3 \
-        imagemagick=8:7.1.1.43+dfsg1-1+deb13u15 \
-        libreoffice-calc-nogui=4:26.8.3.1-0+deb13u1 \
-        libreoffice-draw-nogui=4:26.8.3.1-0+deb13u1 \
-        libreoffice-impress-nogui=4:26.8.3.1-0+deb13u1 \
-        libreoffice-java-common=4:26.8.3.1-0+deb13u1 \
-        libreoffice-writer-nogui=4:26.8.3.1-0+deb13u1 \
         nginx=1.26.3-3+deb13u12 \
         ocrmypdf=16.7.0+dfsg1-3 \
         openjdk-25-jre-headless=25.0.5.1+2-1~deb13u1 \
         pngquant=2.18.0-1* \
         poppler-utils=25.03.0-5+deb13u4 \
-        python3-uno=4:26.8.3.1-0+deb13u1 \
         python3-venv=3.13.5-1 \
         qpdf=12.2.0-1 \
         tesseract-ocr-eng=1:4.1.0-2 \
@@ -79,10 +70,7 @@ RUN \
     \
     && python3 -m venv --system-site-packages /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --prefer-binary \
-        "opencv-python-headless" \
-        "pdf2image" \
-        "unoserver==${UNOSERVER_VERSION}" \
-        "weasyprint==${WEASYPRINT_VERSION}" \
+        "pdf2image==${PDF2IMAGE_VERSION}" \
     \
     && mkdir -p /opt/stirling-pdf \
     && curl -J -L -o /opt/stirling-pdf/stirling-pdf.jar \

@@ -18,19 +18,8 @@ export STIRLING_BASE_PATH="/data/stirling-pdf/"
 export STIRLING_TEMPFILES_DIRECTORY="/tmp/stirling-pdf"
 export TMPDIR="/tmp/stirling-pdf"
 
-# LibreOffice is driven through unoserver rather than by hand, which runs as a
-# service of its own. These are the paths Stirling PDF looks for the helpers
-# on; the ones that are absent are the tools it will refuse.
-export SYSTEM_CUSTOMPATHS_OPERATIONS_UNOCONVERT="/opt/venv/bin/unoconvert"
-export SYSTEM_CUSTOMPATHS_OPERATIONS_WEASYPRINT="/opt/venv/bin/weasyprint"
+# Stirling PDF expects OCRmyPDF where its own container image has it.
 export SYSTEM_CUSTOMPATHS_OPERATIONS_OCRMYPDF="/usr/bin/ocrmypdf"
-export SYSTEM_CUSTOMPATHS_OPERATIONS_SOFFICE="/usr/bin/soffice"
-
-# Calibre answers for exactly one endpoint, PDF to EPUB, and is not installed.
-# Stirling PDF probes for it at startup and would disable the group by itself;
-# naming it here states the intent rather than leaving it to a probe whose
-# result depends on where upstream decides to look next.
-export ENDPOINTS_GROUPSTOREMOVE="Calibre"
 
 # This app has no login of its own. The open source build of Stirling PDF is
 # compiled without the security module entirely, so there is nothing to enable.
