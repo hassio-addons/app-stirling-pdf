@@ -4,8 +4,11 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     absolute_redirect off;
-    proxy_redirect / $http_x_ingress_path/;
+    proxy_redirect / $ingress_prefix/;
 
     # Stirling PDF already knows how to live somewhere other than the root of a
     # domain: it writes its own base into every copy of index.html it serves,
@@ -24,8 +27,8 @@ server {
     # against whatever <base href> says. That leaves the API, which axios sends
     # to STIRLING_PDF_API_BASE_URL.
     sub_filter_once off;
-    sub_filter '<base href="/" />' '<base href="$http_x_ingress_path/" />';
-    sub_filter "window.STIRLING_PDF_API_BASE_URL = '/';" 'window.STIRLING_PDF_API_BASE_URL = "$http_x_ingress_path/";';
+    sub_filter '<base href="/" />' '<base href="$ingress_prefix/" />';
+    sub_filter "window.STIRLING_PDF_API_BASE_URL = '/';" 'window.STIRLING_PDF_API_BASE_URL = "$ingress_prefix/";';
 
     location / {
         allow   172.30.32.2;
