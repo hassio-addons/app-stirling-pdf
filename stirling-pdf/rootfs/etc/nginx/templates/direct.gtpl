@@ -11,8 +11,6 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
-    proxy_redirect off;
-
     {{ if .ssl }}
     include /etc/nginx/includes/ssl_params.conf;
 

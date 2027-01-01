@@ -7,9 +7,6 @@ server {
     # Home Assistant compresses for the browser, and would unpack this first.
     gzip off;
 
-    absolute_redirect off;
-    proxy_redirect / $ingress_prefix/;
-
     # Stirling PDF already knows how to live somewhere other than the root of a
     # domain: it writes its own base into every copy of index.html it serves,
     # taking the value from the servlet context path. Both lines below are
@@ -33,6 +30,9 @@ server {
     location / {
         allow   172.30.32.2;
         deny    all;
+
+        absolute_redirect off;
+        proxy_redirect / $ingress_prefix/;
 
         proxy_pass http://backend;
     }
