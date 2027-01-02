@@ -39,11 +39,11 @@ export SYSTEM_GOOGLEVISIBILITY="false"
 # Stirling PDF has fewer levels of its own, and wants Spring's names for them.
 log_level="INFO"
 case "$(bashio::string.lower "$(bashio::config 'log_level' 'info')")" in
-    trace)              log_level="TRACE" ;;
-    debug)              log_level="DEBUG" ;;
-    info|notice)        log_level="INFO" ;;
-    warning)            log_level="WARN" ;;
-    error|fatal)        log_level="ERROR" ;;
+    trace) log_level="TRACE" ;;
+    debug) log_level="DEBUG" ;;
+    info | notice) log_level="INFO" ;;
+    warning) log_level="WARN" ;;
+    error | fatal) log_level="ERROR" ;;
 esac
 export LOGGING_LEVEL_STIRLING_SOFTWARE="${log_level}"
 
